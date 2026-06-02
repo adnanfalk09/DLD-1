@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Interactive DLD Exam Prep Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <style>
+        /* Custom CSS for Digital Circuit Components rendered via HTML/CSS layout */
+        .gate-body {
+            @apply flex items-center justify-center border-2 border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 font-bold text-xs relative select-none;
+        }
+        .signal-line {
+            @apply h-0.5 bg-slate-400 dark:bg-slate-500 relative flex items-center;
+        }
+        .signal-label {
+            @apply absolute -top-4 text-[10px] font-mono font-bold tracking-wider text-slate-400;
+        }
+        .bubble {
+            @apply w-2.5 h-2.5 rounded-full border border-slate-400 dark:border-slate-500 bg-slate-900 absolute z-10;
+        }
+        /* Custom scrollbar for dense tables/K-maps */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="bg-indigo-600 text-white p-2 rounded-lg font-black tracking-tighter text-xl shadow-lg shadow-indigo-500/20">
+                DLD
+            </div>
+            <div>
+                <h1 class="text-lg font-bold text-white tracking-tight">Ultimate Exam Prep Guide</h1>
+                <p class="text-xs text-slate-400 font-medium">BS Computer Science & Engineering Core Curriculum</p>
+            </div>
+        </div>
+        <div class="text-xs font-mono bg-slate-900 border border-slate-800 text-indigo-400 px-3 py-1.5 rounded-md hidden md:block">
+            STATUS: PRODUCTION READY // COMPLETE SYLLABUS
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24">
+
+        <section id="topic1" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 01</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Digital Logic Gates & Universal Gate Conversions</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    A <strong class="text-white">Digital Logic Gate</strong> is an idealized or physical device implementing a Boolean function; that is, it performs a logical operation on one or more binary inputs and produces a single binary output. <strong class="text-white">Universal Gates</strong> (NAND and NOR) are functional primitives capable of synthesizing any arbitrary Boolean algebraic expression without requiring any other logic gate types, establishing functional completeness.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Think of logic gates as smart electronic switches. They check incoming signals (High/1 or Low/0) and decide whether to let electricity flow out based on strict mathematical rules. For example, an <span class="text-emerald-400 font-semibold">AND</span> gate acts like two security guards at a gate: both must give approval before you can enter. A universal gate is like a Swiss Army knife; by combining multiple identical universal gates in strategic patterns, you can mimic any other logic gate perfectly.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Logic gates manipulate electronic signals representing binary data values ($0$ and $1$), mapped to physical voltage ranges. The fundamental operations include NOT (inversion), AND (conjunction), OR (disjunction), NAND (negated AND), NOR (negated OR), XOR (exclusive OR, parity checker), and XNOR (equivalence checker). Universal logic operations rely on De Morgan's Theorems to break down any complex Boolean function:
+                    $$\overline{A \cdot B} = \overline{A} + \overline{B} \quad \text{and} \quad \overline{A + B} = \overline{A} \cdot \overline{B}$$
+                    To configure a NAND gate as an inverter, its inputs are tied together, forcing $A \cdot A = A$, which evaluates to $\overline{A}$. To construct an AND gate using NAND gates, a NAND gate is followed by a second NAND acting as an inverter, effectively performing $\overline{\overline{A \cdot B}} = A \cdot B$.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. Interactive/Visual Truth Tables & Mathematical Expressions</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                        <div class="font-mono text-xs text-amber-400 mb-2 font-bold">AND &amp; NAND Functionality</div>
+                        <div class="text-sm font-semibold text-slate-300 mb-3">
+                            AND: $Y = A \cdot B$ <br>
+                            NAND: $Y = \overline{A \cdot B}$
+                        </div>
+                        <table class="w-full text-left font-mono text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400">
+                                    <th class="p-1">A</th>
+                                    <th class="p-1">B</th>
+                                    <th class="p-1 text-emerald-400">AND</th>
+                                    <th class="p-1 text-rose-400">NAND</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-slate-500">0</td><td class="p-1 text-slate-500">0</td>
+                                    <td class="p-1 text-slate-300">0</td><td class="p-1 text-emerald-400 font-bold">1</td>
+                                </tr>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-slate-500">0</td><td class="p-1 text-emerald-400">1</td>
+                                    <td class="p-1 text-slate-300">0</td><td class="p-1 text-emerald-400 font-bold">1</td>
+                                </tr>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-emerald-400">1</td><td class="p-1 text-slate-500">0</td>
+                                    <td class="p-1 text-slate-300">0</td><td class="p-1 text-emerald-400 font-bold">1</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-1 text-emerald-400">1</td><td class="p-1 text-emerald-400">1</td>
+                                    <td class="p-1 text-emerald-400 font-bold">1</td><td class="p-1 text-slate-300">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                        <div class="font-mono text-xs text-amber-400 mb-2 font-bold">OR &amp; NOR Functionality</div>
+                        <div class="text-sm font-semibold text-slate-300 mb-3">
+                            OR: $Y = A + B$ <br>
+                            NOR: $Y = \overline{A + B}$
+                        </div>
+                        <table class="w-full text-left font-mono text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400">
+                                    <th class="p-1">A</th>
+                                    <th class="p-1">B</th>
+                                    <th class="p-1 text-emerald-400">OR</th>
+                                    <th class="p-1 text-rose-400">NOR</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-slate-500">0</td><td class="p-1 text-slate-500">0</td>
+                                    <td class="p-1 text-slate-300">0</td><td class="p-1 text-emerald-400 font-bold">1</td>
+                                </tr>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-slate-500">0</td><td class="p-1 text-emerald-400">1</td>
+                                    <td class="p-1 text-emerald-400 font-bold">1</td><td class="p-1 text-slate-300">0</td>
+                                </tr>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-emerald-400">1</td><td class="p-1 text-slate-500">0</td>
+                                    <td class="p-1 text-emerald-400 font-bold">1</td><td class="p-1 text-slate-300">0</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-1 text-emerald-400">1</td><td class="p-1 text-emerald-400">1</td>
+                                    <td class="p-1 text-emerald-400 font-bold">1</td><td class="p-1 text-slate-300">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                        <div class="font-mono text-xs text-amber-400 mb-2 font-bold">XOR &amp; XNOR Functionality</div>
+                        <div class="text-sm font-semibold text-slate-300 mb-3">
+                            XOR: $Y = A \oplus B$ <br>
+                            XNOR: $Y = \overline{A \oplus B}$
+                        </div>
+                        <table class="w-full text-left font-mono text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400">
+                                    <th class="p-1">A</th>
+                                    <th class="p-1">B</th>
+                                    <th class="p-1 text-emerald-400">XOR</th>
+                                    <th class="p-1 text-rose-400">XNOR</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-slate-500">0</td><td class="p-1 text-slate-500">0</td>
+                                    <td class="p-1 text-slate-300">0</td><td class="p-1 text-emerald-400 font-bold">1</td>
+                                </tr>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-slate-500">0</td><td class="p-1 text-emerald-400">1</td>
+                                    <td class="p-1 text-emerald-400 font-bold">1</td><td class="p-1 text-slate-300">0</td>
+                                </tr>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-emerald-400">1</td><td class="p-1 text-slate-500">0</td>
+                                    <td class="p-1 text-emerald-400 font-bold">1</td><td class="p-1 text-slate-300">0</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-1 text-emerald-400">1</td><td class="p-1 text-emerald-400">1</td>
+                                    <td class="p-1 text-slate-300">0</td><td class="p-1 text-emerald-400 font-bold">1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                        <div class="font-mono text-xs text-amber-400 mb-2 font-bold">NOT Functionality</div>
+                        <div class="text-sm font-semibold text-slate-300 mb-3">
+                            NOT: $Y = \overline{A}$ <br><br>
+                        </div>
+                        <table class="w-full text-left font-mono text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400">
+                                    <th class="p-1">A</th>
+                                    <th class="p-1 text-emerald-400">Y</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="p-1 text-slate-500">0</td>
+                                    <td class="p-1 text-emerald-400 font-bold">1</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-1 text-emerald-400">1</td>
+                                    <td class="p-1 text-slate-300">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS Digital Circuit Diagram: Universal NAND as AND Conversion</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col items-center justify-center space-y-6 overflow-x-auto">
+                    <div class="flex items-center min-w-[450px]">
+                        <div class="flex flex-col space-y-6">
+                            <div class="signal-line w-12"><span class="signal-label">A</span></div>
+                            <div class="signal-line w-12"><span class="signal-label">B</span></div>
+                        </div>
+                        <div class="gate-body w-20 h-16 rounded-r-3xl flex flex-col justify-center items-center">
+                            <span>NAND</span>
+                            <div class="bubble -right-2.5 top-[26px]"></div>
+                        </div>
+                        <div class="signal-line w-16">
+                            <span class="signal-label text-amber-400">\(\overline{A \cdot B}\)</span>
+                            <div class="absolute right-0 h-10 w-0.5 bg-slate-500 -top-5"></div>
+                        </div>
+                        <div class="flex flex-col space-y-10 -ml-0.5">
+                            <div class="signal-line w-4"></div>
+                            <div class="signal-line w-4"></div>
+                        </div>
+                        <div class="gate-body w-20 h-16 rounded-r-3xl flex flex-col justify-center items-center">
+                            <span>NAND</span>
+                            <div class="bubble -right-2.5 top-[26px]"></div>
+                        </div>
+                        <div class="signal-line w-12"><span class="signal-label text-emerald-400">Y = A·B</span></div>
+                    </div>
+                    <div class="text-xs text-slate-400 font-mono">Structural Diagram: Two sequential NAND implementations creating a strict AND gate response profile.</div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: How many minimum 2-input NAND gates are explicitly required to formulate an exclusive-OR (XOR) logic circuit?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) 3</div><div class="text-emerald-400">B) 4 ✓</div><div>C) 5</div><div>D) 6</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> An XOR configuration requires 4 NAND gates: Gate 1 processes inputs $A$ and $B$; Gates 2 and 3 process $A$ and $B$ with the output of Gate 1 respectively; Gate 4 combines outputs from Gates 2 and 3.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: A logic structure yields a LOW output only if all its control inputs are HIGH. Which gate behavior is defined?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) NOR</div><div>B) AND</div><div class="text-emerald-400">C) NAND ✓</div><div>D) XNOR</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> By mapping inverted conditions, the NAND gate produces output 0 only when all inputs match condition 1, functioning as a true complement of AND.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: Which logic behavior evaluates true under odd parity configurations across multiple variables?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div class="text-emerald-400">A) XOR ✓</div><div>B) XNOR</div><div>C) NAND</div><div>D) OR</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> By mathematical definition, an exclusive OR chain checks for an odd quantity of logical 1 states present within the input domain.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: Prove the absolute universality of the NOR gate by deriving conversions for basic operations (NOT, OR, AND).</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>To demonstrate functional completeness, we derive the three core logical primitives using only NOR gates:</p>
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>
+                                <strong>NOT Implementation:</strong> Short circuit all inputs of a standard NOR gate. 
+                                <br>Expression: $Y = \overline{A + A} = \overline{A}$.
+                            </li>
+                            <li>
+                                <strong>OR Implementation:</strong> Place a NOT-configured NOR gate directly at the output of a standard NOR gate configuration.
+                                <br>Expression: $Y = \overline{\overline{A + B}} = A + B$.
+                            </li>
+                            <li>
+                                <strong>AND Implementation:</strong> Pre-invert inputs $A$ and $B$ utilizing individual NOT-configured NOR structures, then pass those inverted signals through a third NOR gate.
+                                <br>Expression: $Y = \overline{\overline{A} + \overline{B}} = \overline{\overline{A}} \cdot \overline{\overline{B}} = A \cdot B$ (via De Morgan's Law).
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: Analyze the logical output of an XNOR gate under conditions where one terminal is permanently tied to logic state HIGH, and when tied to logic state LOW.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>The mathematical representation for a two-input XNOR gate is expressed as: $Y = A \cdot B + \overline{A} \cdot \overline{B}$. Let us evaluate both cases analytically:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>
+                                <strong>Case A (Terminal B tied to 1):</strong> Substitute $B = 1$ into our expression:
+                                <br>$Y = A \cdot (1) + \overline{A} \cdot \overline{(1)} = A + \overline{A} \cdot 0 = A$. 
+                                <br><span class="text-emerald-400">Conclusion:</span> The gate acts as a transparent non-inverting buffer.
+                            </li>
+                            <li>
+                                <strong>Case B (Terminal B tied to 0):</strong> Substitute $B = 0$ into our expression:
+                                <br>$Y = A \cdot (0) + \overline{A} \cdot \overline{(0)} = 0 + \overline{A} \cdot 1 = \overline{A}$. 
+                                <br><span class="text-amber-400">Conclusion:</span> The gate acts as a standard NOT inverter.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <section id="topic2" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 02</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Integrated Circuits (ICs) & Logic Families</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    An <strong class="text-white">Integrated Circuit (IC)</strong> is a microscopic array of electronic circuits and components diffused into the surface of a single semiconductor wafer substrate. A <strong class="text-white">Logic Family</strong> refers to a collection of integrated circuit digital logic gates manufactured using distinct electronic designs and semiconductor fabrication techniques, establishing characteristic electrical parameter boundaries such as TTL (Transistor-Transistor Logic) and CMOS (Complementary Metal-Oxide-Semiconductor).
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    ICs are tiny microchips that pack thousands of individual switches into a single package. "Logic Families" are like different brands of technology. <span class="text-emerald-400 font-semibold">TTL</span> chips use old-school bipolar transistors which are fast but power-hungry, like an older high-performance muscle car. <span class="text-amber-400 font-semibold">CMOS</span> chips use field-effect transistors that consume almost no power when sitting still, making them efficient like a modern electric vehicle.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    TTL designs rely extensively on multi-emitter bipolar junction transistors (BJTs) to control logical steering currents. Because active current pathways exist in both stable output states, static power dissipation remains elevated. CMOS logic shifts fabrication to symmetric, complementary pairs of p-type and n-type Metal-Oxide-Semiconductor Field-Effect Transistors (MOSFETs). Since the p-channel pull-up and n-channel pull-down transistor sub-grids operate complementarily, one network is always fully non-conducting during steady-state conditions. Consequently, current flows almost exclusively during brief switching intervals to charge parasite node capacitances, dropping idle energy waste down to nominal leakage values.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. Parametric Comparison Matrix</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                    <table class="w-full text-left font-mono text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400">
+                                <th class="p-2">Specification Parametric Metric</th>
+                                <th class="p-2 text-indigo-400">TTL Family (e.g., 74LS00)</th>
+                                <th class="p-2 text-emerald-400">CMOS Family (e.g., 74HC00)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-800/50">
+                                <td class="p-2 text-white font-semibold">Core Component Element</td>
+                                <td class="p-2 text-slate-300">Bipolar Junction Transistors (BJTs)</td>
+                                <td class="p-2 text-slate-300">Complementary MOSFET Pairs (NMOS/PMOS)</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/50">
+                                <td class="p-2 text-white font-semibold">Static Power Dissipation</td>
+                                <td class="p-2 text-rose-400">High (~1-2 mW per gate structure)</td>
+                                <td class="p-2 text-emerald-400">Negligible (~10 nW standby condition)</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/50">
+                                <td class="p-2 text-white font-semibold">Supply Voltage Constraints</td>
+                                <td class="p-2 text-slate-300">Strictly bounded at $5.0\text{V} \pm 0.5\text{V}$</td>
+                                <td class="p-2 text-slate-300">Flexible spectrum ($2.0\text{V}$ up to $6.0\text{V}$)</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/50">
+                                <td class="p-2 text-white font-semibold">Noise Immunity Margin</td>
+                                <td class="p-2 text-slate-400">Poor (Typical values approx $0.4\text{V}$)</td>
+                                <td class="p-2 text-emerald-400">Excellent (Approximates $30\%\text{ to }40\%\text{ of }V_{DD}$)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 text-white font-semibold">Typical Fan-Out Limit</td>
+                                <td class="p-2 text-slate-400">Limited to 10 standard loads</td>
+                                <td class="p-2 text-emerald-400">High scale (&gt;50 under low-frequency thresholds)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS Circuit Topology: Simplified CMOS Inverter Structure</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-center overflow-x-auto">
+                    <div class="flex flex-col items-center w-64 font-mono text-xs text-center relative">
+                        <div class="text-amber-400 font-bold mb-1">VDD Power Rail</div>
+                        <div class="w-0.5 h-6 bg-slate-500"></div>
+                        
+                        <div class="border-2 border-slate-600 bg-slate-800 px-3 py-1 rounded w-32 relative">
+                            <span class="text-rose-400">PMOS Switch</span>
+                            <div class="absolute -left-12 top-2 w-12 h-0.5 bg-slate-500"></div>
+                            <div class="bubble -left-2.5 top-[5px]"></div>
+                        </div>
+                        
+                        <div class="w-0.5 h-4 bg-slate-500"></div>
+                        <div class="relative w-0.5 h-4 bg-slate-500">
+                            <div class="absolute left-0 w-16 h-0.5 bg-slate-500 top-1/2"></div>
+                            <div class="absolute left-16 -top-1 text-emerald-400 font-bold">Output (Y)</div>
+                        </div>
+                        <div class="w-0.5 h-4 bg-slate-500"></div>
+                        
+                        <div class="border-2 border-slate-600 bg-slate-800 px-3 py-1 rounded w-32 relative">
+                            <span class="text-emerald-400">NMOS Switch</span>
+                            <div class="absolute -left-12 top-2 w-12 h-0.5 bg-slate-500"></div>
+                        </div>
+                        
+                        <div class="w-0.5 h-6 bg-slate-500"></div>
+                        <div class="text-slate-400 font-bold mt-1">GND Ground Plane</div>
+                        
+                        <div class="absolute -left-4 top-16 text-indigo-400 font-bold text-left">
+                            Input (A) ———→
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: Why does the power dissipation of standard CMOS integrated circuits scale up drastically when operational frequency increases?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Leakage values increase</div><div class="text-emerald-400">B) Dynamic capacitance charging cycle repetitions expand ✓</div><div>C) Internal resistance increases</div><div>D) Substrate breakdown occurs</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Dynamic power formulas ($P = C \cdot V^{2} \cdot f$) prove power dissipation matches frequency changes because more charging and discharging current passes through parasitic capacitances.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: What physical condition occurs within a circuit layout if an input pin on a CMOS gate is left completely disconnected?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Holds constant logic 0</div><div>B) Pulls safely up to logic 1</div><div class="text-emerald-400">C) Floats into unpredictable states, increasing thermal current draw ✓</div><div>D) Forces permanent short-circuits</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> The high input impedance of MOSFET gates lets floating wires pick up electrostatic noise, turning on both PMOS and NMOS paths and causing thermal runaway.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: Which logic family provides the highest package density per square millimeter of silicon substrate?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) TTL Standard</div><div>B) ECL (Emitter Coupled)</div><div class="text-emerald-400">C) CMOS Technology ✓</div><div>D) Schottky TTL</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> CMOS transistors require no internal resistors and feature smaller physical layouts, making them much more compact than bipolar options.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: Explain the operational failures encountered when an electrical engineer attempts to connect a TTL output gate to drive an incoming high-voltage CMOS gate directly without external interface hardware.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>The operational mismatch between standard TTL outputs and CMOS inputs stems from their different logic voltage thresholds:</p>
+                        <p>A standard TTL gate delivers a high-level output voltage ($V_{OH}$) of only about $2.4\text{V}$ to $3.4\text{V}$. However, a CMOS gate powered by a $5\text{V}$ supply requires an input voltage ($V_{IH}$) of at least $3.5\text{V}$ ($70\%$ of $V_{DD}$) to safely register a logic 1.</p>
+                        <p>Because the TTL output voltage falls into the invalid, indeterminate range of the CMOS gate, the connection will cause incorrect logic readings and high current draw. To fix this, you must use a <strong class="text-white">pull-up resistor</strong> connected to the CMOS supply rail or a level-shifter IC.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: Sketch the internal schematic block architecture of a 2-input CMOS NAND gate, and explain how the structural NMOS/PMOS array implements the truth table.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>A 2-input CMOS NAND gate is constructed using a complementary arrangement of four transistors: two PMOS transistors connected in **parallel** between the output and $V_{DD}$ (Pull-Up Network), and two NMOS transistors connected in **series** between the output and Ground (Pull-Down Network).</p>
+                        <p>Let's map this layout to the logic truth table inputs $A$ and $B$:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>**Inputs A=0 or B=0:** If either input is low, at least one of the series NMOS transistors is cut off, turning off the path to Ground. Concurrently, at least one parallel PMOS transistor switches fully ON, connecting the output directly to the $V_{DD}$ rail. This creates a **HIGH (1)** logic output.</li>
+                            <li>**Inputs A=1 and B=1:** When both inputs are high, both parallel PMOS transistors switch off, disconnecting $V_{DD}$. At the same time, both series NMOS transistors turn fully ON, completing the circuit path from the output terminal straight to Ground. This pulls the output down to a **LOW (0)** state.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <section id="topic3" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 03</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Digital Electrical Characteristics & Parameter Formulations</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    <strong class="text-white">Digital Characteristics</strong> define the foundational electrical and temporal operational limits of digital circuit elements. Key parameters include <strong class="text-white">Fan-In</strong> (total inputs a gate can handle), <strong class="text-white">Fan-Out</strong> (the maximum number of similar gate inputs a single output can safely drive), <strong class="text-white">Power Dissipation</strong> (rate of energy consumption), <strong class="text-white">Propagation Delay</strong> (the time lag for a signal change to travel from input to output), and <strong class="text-white">Noise Margin</strong> (the maximum voltage noise a circuit can tolerate without changing its output logic state).
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Think of digital gates as speakers and listeners at a crowded party. <span class="text-emerald-400 font-semibold">Fan-out</span> tells us how many listeners one speaker can shout to before their voice gets too faint. <span class="text-amber-400 font-semibold">Propagation delay</span> is the split-second delay between hearing a message and reacting to it. <span class="text-rose-400 font-semibold">Noise margin</span> is the room's background volume limit; if the noise gets louder than this margin, the listeners will misinterpret what the speaker said.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Calculating fan-out requires evaluating current limitations for both high and low logic states:
+                    $$\text{Fan-Out} = \min\left( \left\lfloor \frac{I_{OH}}{I_{IH}} \right\rfloor, \left\lfloor \frac{I_{OL}}{I_{IL}} \right\rfloor \right)$$
+                    Propagation delay tracking measures the time difference between the input and output signal transitions at their $50\%$ voltage marks:
+                    $$t_{pd} = \frac{t_{PHL} + t_{PLH}}{2}$$
+                    Noise margins represent the voltage buffer zones that prevent external line noise from causing logic errors. They are calculated using high and low input/output threshold voltages:
+                    $$NM_H = V_{OH} - V_{IH} \quad \text{and} \quad NM_L = V_{IL} - V_{OL}$$
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. Parameter Math Profile</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+                    <p class="text-xs font-mono text-indigo-400">CORE MATHEMATICAL FORMULATION SHEET</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-mono text-slate-300">
+                        <div class="p-3 bg-slate-950 border border-slate-800 rounded">
+                            <span class="text-emerald-400">High-Level Noise Margin</span><br>
+                            $$NM_H = V_{OH(min)} - V_{IH(min)}$$
+                        </div>
+                        <div class="p-3 bg-slate-950 border border-slate-800 rounded">
+                            <span class="text-rose-400">Low-Level Noise Margin</span><br>
+                            $$NM_L = V_{IL(max)} - V_{OL(max)}$$
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS Parametric Concept: Noise Margin Allocation Chart</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-center overflow-x-auto">
+                    <div class="flex space-x-12 font-mono text-xs text-center min-w-[500px]">
+                        <div class="w-44 border border-slate-700 bg-slate-950 p-2 rounded">
+                            <div class="bg-emerald-900/40 p-1 text-emerald-400 font-bold border border-emerald-800">Valid HIGH Output<br>(V_OH)</div>
+                            <div class="my-3 bg-rose-900/30 p-1 text-rose-400 border border-rose-900">Indeterminate Range</div>
+                            <div class="bg-amber-900/40 p-1 text-amber-400 font-bold border border-amber-800">Valid LOW Output<br>(V_OL)</div>
+                        </div>
+                        
+                        <div class="flex flex-col justify-between py-4 text-indigo-400 font-bold">
+                            <div>← NM_H Margin →</div>
+                            <div>← NM_L Margin →</div>
+                        </div>
+
+                        <div class="w-44 border border-slate-700 bg-slate-950 p-2 rounded">
+                            <div class="bg-emerald-900/60 p-1 text-emerald-400 font-bold border border-emerald-700">Acceptable HIGH Input<br>(V_IH)</div>
+                            <div class="my-3 bg-rose-900/50 p-1 text-rose-400 border border-rose-700">Invalid Read Zone</div>
+                            <div class="bg-amber-900/60 p-1 text-amber-400 font-bold border border-amber-700">Acceptable LOW Input<br>(V_IL)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: Given values $V_{OH} = 2.7\text{V}$, $V_{IH} = 2.0\text{V}$, $V_{OL} = 0.4\text{V}$, and $V_{IL} = 0.8\text{V}$. Calculate the high-level noise margin ($NM_H$) for this system.</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) 0.4V</div><div class="text-emerald-400">B) 0.7V ✓</div><div>C) 1.1V</div><div>D) 0.3V</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Using the formula $NM_H = V_{OH} - V_{IH}$, the calculation yields $2.7\text{V} - 2.0\text{V} = 0.7\text{V}$.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: If a digital driver IC has specifications $I_{OL} = 16\text{mA}$ and connects to identical receiver loads with $I_{IL} = 1.6\text{mA}$, what is the maximum current-bounded Fan-out constraint?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) 5 loads</div><div class="text-emerald-400">B) 10 loads ✓</div><div>C) 16 loads</div><div>D) 20 loads</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Low-state fan-out matches the formula $\lfloor I_{OL} / I_{IL} \rfloor$, evaluating exactly to $16\text{mA} / 1.6\text{mA} = 10$.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: How does reducing the physical propagation delay ($t_{pd}$) of a digital logic family alter its computing performance boundaries?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div class="text-emerald-400">A) Maximizes the maximum operating clock frequency ✓</div><div>B) Increases static thermal loss</div><div>C) Drops high-level noise limits</div><div>D) Linearly cuts total gate Fan-in limits</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Shorter propagation delays allow states to settle faster, allowing the system to handle a higher maximum clock frequency without data corruption.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: Define the Power-Delay Product (PDP) of a logic gate family. Explain its significance as a fundamental merit metric for physical digital circuit design.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>The <strong class="text-white">Power-Delay Product (PDP)</strong> serves as a fundamental figure of merit for analyzing logic gate efficiency. It is defined as the product of the gate's average power dissipation ($P_{D}$) and its average propagation delay ($t_{pd}$):</p>
+                        $$\text{PDP} = P_{D} \times t_{pd}$$
+                        <p>The resulting value has the unit of energy (Joules). The PDP represents the amount of energy consumed per individual gate switching event. A lower PDP value indicates a highly efficient logic gate that achieves fast switching speeds while maintaining low power consumption.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: An experimental logic gate family displays the following parametric parameters: $V_{CC}=5\text{V}, V_{OH}=4.2\text{V}, V_{OL}=0.3\text{V}, V_{IH}=3.2\text{V}, V_{IL}=0.9\text{V}$. Derive both high and low level noise margins, and state if this system tolerates $0.5\text{V}$ peak line noise pulses.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>Let's use the standard noise margin formulas to evaluate the noise tolerance of this system:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>High-Level Noise Margin Formulation ($NM_H$):</strong>
+                                <br>$$NM_H = V_{OH} - V_{IH} = 4.2\text{V} - 3.2\text{V} = 1.0\text{V}$$
+                            </li>
+                            <li><strong>Low-Level Noise Margin Formulation ($NM_L$):</strong>
+                                <br>$$NM_L = V_{IL} - V_{OL} = 0.9\text{V} - 0.3\text{V} = 0.6\text{V}$$
+                            </li>
+                        </ul>
+                        <p>**Analysis &amp; Conclusion:** The system's lowest noise safety margin is $NM_L = 0.6\text{V}$. Because this worst-case margin ($0.6\text{V}$) is greater than the $0.5\text{V}$ peak line noise pulse, the circuit will safely tolerate the noise without experiencing data corruption or bit-read errors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <section id="topic4" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 04</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Karnaugh Maps (K-Maps) Minimization Theory</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    A <strong class="text-white">Karnaugh Map (K-Map)</strong> is a specialized graphical representation tool used to simplify multi-variable Boolean algebraic equations without requiring complex algebraic transformations. It relies on a multi-dimensional grid layout ordered in a strict <strong class="text-white">Gray Code</strong> sequence, ensuring that adjacent cells differ by exactly one binary bit. This structural adjacency facilitates the identification and grouping of adjacent minterms to eliminate redundant variables.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Think of a K-map as a puzzle grid that groups similar 1s together to simplify complex logic equations. The columns and rows are carefully arranged using Gray Code so that each cell changes by only a single bit compared to its direct neighbors. By grouping these 1s into blocks of 2, 4, or 8, you can eliminate unnecessary variables. <span class="text-amber-400 font-semibold">Don't Care</span> conditions ($X$) act like wildcards in a card game; you can treat them as 1s if they help you form a larger group, or ignore them as 0s if they aren't useful.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    K-Map reduction relies on the logical adjacency theorem: $A \cdot B + A \cdot \overline{B} = A \cdot (B + \overline{B}) = A$. This factorization allows you to cancel out variables that change states across a group. Cells are arranged in Gray Code sequence ($00 \rightarrow 01 \rightarrow 11 \rightarrow 10$) so that moving horizontally or vertically changes exactly one literal's state. When grouping cells, you must form the largest possible blocks in powers of two ($2^n$, such as pairs, quads, or octets). You can wrap groups around the top, bottom, left, and right edges of the map because the grid boundaries are logically continuous.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. Interactive/Visual 4-Variable K-Map Cell Topology</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                    <div class="font-mono text-xs text-amber-400 mb-2 font-bold">Standard 4-Variable K-Map Structure (Variables: WX \ YZ)</div>
+                    <table class="w-full text-center font-mono text-xs border border-slate-800">
+                        <thead>
+                            <tr class="bg-slate-950 border-b border-slate-800 text-slate-400">
+                                <th class="p-2 border-r border-slate-800">WX \ YZ</th>
+                                <th class="p-2 border-r border-slate-800">00</th>
+                                <th class="p-2 border-r border-slate-800">01</th>
+                                <th class="p-2 border-r border-slate-800">11</th>
+                                <th class="p-2">10</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-800/60">
+                                <td class="bg-slate-950 p-2 font-bold border-r border-slate-800 text-indigo-400">00</td>
+                                <td class="p-2 border-r border-slate-800">m0</td>
+                                <td class="p-2 border-r border-slate-800">m1</td>
+                                <td class="p-2 border-r border-slate-800">m3</td>
+                                <td class="p-2">m2</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/60">
+                                <td class="bg-slate-950 p-2 font-bold border-r border-slate-800 text-indigo-400">01</td>
+                                <td class="p-2 border-r border-slate-800">m4</td>
+                                <td class="p-2 border-r border-slate-800">m5</td>
+                                <td class="p-2 border-r border-slate-800">m7</td>
+                                <td class="p-2">m6</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/60">
+                                <td class="bg-slate-950 p-2 font-bold border-r border-slate-800 text-indigo-400">11</td>
+                                <td class="p-2 border-r border-slate-800">m12</td>
+                                <td class="p-2 border-r border-slate-800">m13</td>
+                                <td class="p-2 border-r border-slate-800">m15</td>
+                                <td class="p-2">m14</td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-950 p-2 font-bold border-r border-slate-800 text-indigo-400">10</td>
+                                <td class="p-2 border-r border-slate-800">m8</td>
+                                <td class="p-2 border-r border-slate-800">m9</td>
+                                <td class="p-2 border-r border-slate-800">m11</td>
+                                <td class="p-2">m10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS K-Map Visualization Example: Grouped Quad Representation</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-center overflow-x-auto">
+                    <div class="min-w-[320px]">
+                        <table class="w-full text-center font-mono text-xs border-2 border-slate-700 bg-slate-950">
+                            <tr class="border-b border-slate-800 text-slate-400">
+                                <th class="p-2 border-r border-slate-800 bg-slate-900">AB \ C</th>
+                                <th class="p-2 border-r border-slate-800">0</th>
+                                <th class="p-2">1</th>
+                            </tr>
+                            <tr class="border-b border-slate-800">
+                                <td class="p-2 bg-slate-900 font-bold border-r border-slate-800 text-indigo-400">00</td>
+                                <td class="p-2 border-r border-slate-800">0</td>
+                                <td class="p-2">0</td>
+                            </tr>
+                            <tr class="border-b border-slate-800 bg-emerald-950/40 text-emerald-400 font-bold">
+                                <td class="p-2 bg-slate-900 font-bold border-r border-slate-800 text-indigo-400">01</td>
+                                <td class="p-2 border-r border-slate-700 border-2 border-emerald-500">1</td>
+                                <td class="p-2 border-2 border-emerald-500">1</td>
+                            </tr>
+                            <tr class="border-b border-slate-800 bg-emerald-950/40 text-emerald-400 font-bold">
+                                <td class="p-2 bg-slate-900 font-bold border-r border-slate-800 text-indigo-400">11</td>
+                                <td class="p-2 border-r border-slate-700 border-2 border-emerald-500">1</td>
+                                <td class="p-2 border-2 border-emerald-500">1</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 bg-slate-900 font-bold border-r border-slate-800 text-indigo-400">10</td>
+                                <td class="p-2 border-r border-slate-800">0</td>
+                                <td class="p-2">X</td>
+                            </tr>
+                        </table>
+                        <div class="text-[10px] text-center mt-2 text-emerald-400 font-mono">Quad Group Identified. Redundant Literals C and B eliminate, leaving product term: A</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: Which specific operational sequence guarantees proper physical adjacency tracking for K-map row and column coordinates?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Pure Binary Format</div><div>B) Hexadecimal Indexing</div><div class="text-emerald-400">C) Gray Code Sequence ✓</div><div>D) BCD (Binary Coded Decimal)</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Gray Code changes only one bit position at a time between consecutive indexes ($00, 01, 11, 10$), creating the logical adjacency needed to simplify terms.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: How many variables are eliminated from an individual product expression term if you successfully group an 8-cell octet in a 4-variable K-map?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) 1 variable</div><div>B) 2 variables</div><div class="text-emerald-400">C) 3 variables ✓</div><div>D) 4 variables</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Grouping cells eliminates variables based on the relationship $2^n$ cells $= n$ eliminated variables. For an octet ($2^3 = 8$), exactly 3 variables are eliminated.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: What rule applies to processing 'Don't Care' conditions ($X$) during the grouping phase of a Karnaugh Map reduction?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Must always be grouped together</div><div class="text-emerald-400">B) Can be treated as 1 if helpful to expand groups, or ignored otherwise ✓</div><div>C) Must be cleared to 0 instantly</div><div>D) They invalidate the final expression boundaries</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> 'Don't Care' terms act as optional variables, allowing you to treat them as 1s to form larger, more efficient groups, or ignore them if they don't help simplify the expression.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: Simplify the following 4-variable Boolean function using a K-map: $F(A,B,C,D) = \sum m(0,2,5,7,8,10,13,15)$. Provide tracking for all groups.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>Let's plot the minterms on a 4-variable K-map and analyze the optimal grouping:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Corner Group (Minterms 0, 2, 8, 10):</strong> These four corner cells are logically adjacent. Grouping them eliminates variables $A$ and $C$, yielding the simplified product term: <span class="text-emerald-400 font-mono">\(\overline{B}\overline{D}\)</span>.</li>
+                            <li><strong>Center Quad Group (Minterms 5, 7, 13, 15):</strong> These four center cells form a $2 \times 2$ block. Grouping them eliminates variables $A$ and $C$, yielding the simplified product term: <span class="text-emerald-400 font-mono">BD</span>.</li>
+                        </ul>
+                        <p>Combining these two simplified terms gives the final minimized Sum-of-Products (SOP) expression:</p>
+                        $$F = \overline{B}\overline{D} + BD$$
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: Minimize the expression $F(A,B,C,D) = \sum m(1,3,7,11,15) + \sum d(0,2,5)$, ensuring the largest valid groupings across minterms and Don't Care blocks.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>We map both the active minterms ($1$) and Don't Care cells ($X$) onto our 4-variable grid, then analyze how to maximize group sizes:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>**Group 1 (Vertical Quad - Minterms 3, 7, 11, 15):** These four cells form a complete vertical column under coordinates $CD=11$. Grouping this entire column eliminates variables $A$ and $B$, simplifying to the product term: <span class="text-emerald-400 font-mono">CD</span>.</li>
+                            <li>**Group 2 (Horizontal Quad - Minterms 1, 3 and Don't Cares 0, 2):** The entire top row ($AB=00$) contains minterms 1, 3 and Don't Care conditions 0, 2. By treating these Don't Cares as 1s, we can group the entire row as a quad. This group eliminates variables $C$ and $D$, simplifying to the product term: <span class="text-emerald-400 font-mono">\(\overline{A}\overline{B}\)</span>.</li>
+                            <li>**Group 3 (2x2 Quad - Minterms 1, 3, 7 and Don't Care 5):** Minterms 1, 3, 7 combined with Don't Care 5 form an adjacent $2 \times 2$ square block in the top portion of the map. Grouping them eliminates variables $A$ and $D$, simplifying to the product term: <span class="text-emerald-400 font-mono">\(\overline{A}\)D</span>.</li>
+                        </ul>
+                        <p>Note that while Group 3 is valid, it is redundant because all its minterms are already covered by Groups 1 and 2. Omitting this redundant term gives the final minimized expression:</p>
+                        $$F = CD + \overline{A}\overline{B}$$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <section id="topic5" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 05</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Combinational Logic Design: Adders &amp; Subtractors</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    A <strong class="text-white">Combinational Circuit</strong> is a digital logic system whose outputs at any given time are determined solely by the current combination of inputs. <strong class="text-white">Adders</strong> and <strong class="text-white">Subtractors</strong> are arithmetic combinational elements. A Half-Adder handles two single-bit inputs, a Full-Adder incorporates an additional carry-in bit, and a Binary Parallel Subtractor uses 2's complement logic to perform subtraction through addition.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Combinational circuits have no memory; they behave like a basic pocket calculator, updating the output instantly whenever you change the input. A <span class="text-emerald-400 font-semibold">Half-Adder</span> is a simple math tool that adds two bits and gives you a Sum and a Carry. A <span class="text-indigo-400 font-semibold">Full-Adder</span> can also include a carry bit passed from a previous column. To perform subtraction, these circuits use a clever math trick called <span class="text-amber-400 font-semibold">2's Complement</span>. This trick flips the bits of the second number and adds one, converting a subtraction problem into a simple addition problem.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    The core equations for a Full-Adder process inputs $A$, $B$, and $C_{in}$ to generate Sum ($S$) and Carry-out ($C_{out}$):
+                    $$S = A \oplus B \oplus C_{in}$$
+                    $$C_{out} = A \cdot B + C_{in} \cdot (A \oplus B) = A \cdot B + B \cdot C_{in} + A \cdot C_{in}$$
+                    In a parallel adder/subtractor architecture, an explicit control line ($M$) manages the operation mode. When subtraction is selected ($M=1$), the circuit XORs each bit of input $B$ with $1$, effectively inverting the value ($\overline{B} = B \oplus 1$). Injecting the mode bit into the initial carry-in terminal ($C_0 = 1$) completes the 2's complement transformation ($\overline{B} + 1$), allowing the system to perform subtraction using standard addition hardware.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. Full Adder Truth Table Profile</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                    <table class="w-full text-left font-mono text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400">
+                                <th class="p-2">Input A</th>
+                                <th class="p-2">Input B</th>
+                                <th class="p-2 text-indigo-400">Carry In (Cin)</th>
+                                <th class="p-2 text-emerald-400">Sum (S)</th>
+                                <th class="p-2 text-amber-400">Carry Out (Cout)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>0</td><td>0</td><td class="text-slate-400">0</td><td class="text-slate-400">0</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>1</td><td>0</td><td class="text-emerald-400 font-bold">1</td><td class="text-slate-400">0</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>1</td><td>0</td><td>0</td><td class="text-emerald-400 font-bold">1</td><td class="text-slate-400">0</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>1</td><td>1</td><td>0</td><td class="text-slate-400">0</td><td class="text-amber-400 font-bold">1</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>0</td><td>1</td><td class="text-emerald-400 font-bold">1</td><td class="text-slate-400">0</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>1</td><td>1</td><td class="text-slate-400">0</td><td class="text-amber-400 font-bold">1</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>1</td><td>0</td><td>1</td><td class="text-slate-400">0</td><td class="text-amber-400 font-bold">1</td></tr>
+                            <tr><td>1</td><td>1</td><td>1</td><td class="text-emerald-400 font-bold">1</td><td class="text-amber-400 font-bold">1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS Circuit Topology: Full Adder Block Composition</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-center overflow-x-auto">
+                    <div class="flex items-center space-x-6 min-w-[500px]">
+                        <div class="flex flex-col space-y-4 font-mono text-xs">
+                            <div class="signal-line w-8"><span class="signal-label">A</span></div>
+                            <div class="signal-line w-8"><span class="signal-label">B</span></div>
+                            <div class="signal-line w-8 text-indigo-400"><span class="signal-label">Cin</span></div>
+                        </div>
+                        
+                        <div class="border-2 border-indigo-500 bg-slate-850 p-6 rounded-xl w-64 text-center font-mono text-sm shadow-md">
+                            <span class="text-white font-bold block mb-2">1-BIT FULL ADDER CORE</span>
+                            <div class="text-[10px] text-slate-400 space-y-1 py-1">
+                                <div>Logic: S = A ⊕ B ⊕ Cin</div>
+                                <div>Cout = AB + Cin(A ⊕ B)</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col space-y-8 font-mono text-xs">
+                            <div class="signal-line w-12"><span class="signal-label text-emerald-400">Sum (S)</span></div>
+                            <div class="signal-line w-12"><span class="signal-label text-amber-400">Cout</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: How many individual Full Adder stages are required to build a 4-bit parallel binary adder circuit?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) 2</div><div>B) 3</div><div class="text-emerald-400">C) 4 ✓</div><div>D) 8</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> A parallel adder requires one Full Adder circuit stage for each bit position in the binary words being added.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: Which basic logic gate generates the primary bit-sum ($S$) output for both half and full adder architectures?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) OR</div><div>B) AND</div><div class="text-emerald-400">C) XOR ✓</div><div>D) NAND</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> The XOR operation handles binary addition logic because it outputs a 1 only when a single input is high ($0+1=1$ and $1+0=1$), and outputs a 0 when both inputs are equal ($0+0=0$ and $1+1=0$, carry generated).
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: When configured as an arithmetic subtractor, what logic operation performs the initial bitwise inversion of the subtrahend input?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Passing through an OR array</div><div class="text-emerald-400">B) XORing each bit with control line M=1 ✓</div><div>C) Filtering via NAND paths</div><div>D) Direct Ground grounding</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> XORing a variable with 1 ($B \oplus 1 = \overline{B}$) provides the bitwise inversion required to calculate the 1's complement for subtraction logic.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: Explain how you can modify a 4-bit binary parallel adder using XOR gates to make it function as both an adder and a subtractor based on a control signal M.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>To design a reconfigurable 4-bit Adder/Subtractor, we connect external XOR gates to the $B$ input terminals ($B_0, B_1, B_2, B_3$) of a standard 4-bit parallel adder. The control signal $M$ is connected to one input of each XOR gate, and the other input receives the corresponding $B_i$ bit. The signal $M$ is also routed directly to the initial carry-in terminal ($C_0$).</p>
+                        <p>Let's analyze the circuit's operation based on the value of $M$:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Addition Mode ($M = 0$):</strong> Each XOR gate passes its input bit unchanged because $B_i \oplus 0 = B_i$. Since the initial carry-in is $C_0 = 0$, the circuit performs a standard parallel addition: $\text{Sum} = A + B$.</li>
+                            <li><strong>Subtraction Mode ($M = 1$):</strong> Each XOR gate acts as an inverter because $B_i \oplus 1 = \overline{B}_i$. At the same time, the initial carry-in is set to $C_0 = 1$. This automatically calculates the 2's complement of input $B$ ($\overline{B} + 1$), causing the circuit to perform subtraction: $\text{Sum} = A + \overline{B} + 1 = A - B$.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: Design a Half-Subtractor combinational circuit. Derive its truth table, Boolean expressions for Difference (D) and Borrow (B), and outline its core logic.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>A Half-Subtractor calculates the difference between two single-bit inputs, $A$ (minuend) and $B$ (subtrahend), producing Difference ($D$) and Borrow-out ($B_{out}$) outputs. Let's build its operational truth table:</p>
+                        <table class="w-full text-left font-mono text-xs my-2 bg-slate-950 p-2 rounded border border-slate-800">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400"><th>Input A</th><th>Input B</th><th>Difference (D)</th><th>Borrow Out (Bout)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                                <tr><td>0</td><td>1</td><td class="text-emerald-400">1</td><td class="text-rose-400">1</td></tr>
+                                <tr><td>1</td><td>0</td><td class="text-emerald-400">1</td><td>0</td></tr>
+                                <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Deriving the Boolean algebraic expressions from this truth table yields:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>**Difference Expression:** Matches the XOR truth table profile: $D = \overline{A}B + A\overline{B} = A \oplus B$.</li>
+                            <li>**Borrow Out Expression:** Evaluates to high only when $A=0$ and $B=1$: $B_{out} = \overline{A}B$.</li>
+                        </ul>
+                        <p>This circuit can be built physically using one 2-input XOR gate to generate the Difference output, and a NOT gate paired with an AND gate to generate the Borrow Out output.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <section id="topic6" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 06</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Data Routers &amp; Converters: MUX, DEMUX, Decoders &amp; Encoders</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    <strong class="text-white">Data Routers and Converters</strong> manage the distribution and formatting of digital signals. A <strong class="text-white">Multiplexer (MUX)</strong> selects one out of $2^n$ data inputs based on $n$ select lines and routes it to a single output. A <strong class="text-white">Demultiplexer (DEMUX)</strong> performs the reverse operation. A <strong class="text-white">Decoder</strong> activates a specific output line corresponding to the binary code applied to its inputs, while an <strong class="text-white">Encoder</strong> converts an active input line into a representative binary code.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Think of a Multiplexer (MUX) as a digital rail switchman that chooses one track from several lines and connects it to a single main destination line based on control signals. A Priority Encoder acts like a triage nurse in an emergency room; if multiple signals arrive at the same time, it ignores the weaker signals and processes only the highest-priority input.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    For a 4-to-1 Multiplexer with data inputs $I_0-I_3$ and selection controls $S_1, S_0$, the logical equation is:
+                    $$Y = \overline{S_1}\overline{S_0}I_0 + \overline{S_1}S_0I_1 + S_1\overline{S_0}I_2 + S_1S_0I_3$$
+                    In a priority encoder layout, standard binary collision errors are avoided by implementing explicit priority tracking logic. If higher-order inputs are active, lower-order inputs are ignored. For example, in a 4-to-2 Priority Encoder, if input $D_3$ is active, the outputs are instantly set to $Y_1Y_0 = 11$, regardless of the states of inputs $D_2$, $D_1$, and $D_0$.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. 4-to-1 Multiplexer Functional Truth Matrix</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                    <table class="w-full text-left font-mono text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400">
+                                <th class="p-2 text-indigo-400">Select S1</th>
+                                <th class="p-2 text-indigo-400">Select S0</th>
+                                <th class="p-2 text-emerald-400">Routed Output (Y)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>0</td><td class="text-emerald-400 font-bold">I0</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>1</td><td class="text-emerald-400 font-bold">I1</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>1</td><td>0</td><td class="text-emerald-400 font-bold">I2</td></tr>
+                            <tr><td>1</td><td>1</td><td class="text-emerald-400 font-bold">I3</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS Circuit Topology: 2-to-4 Data Decoder Layout</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-center overflow-x-auto">
+                    <div class="flex items-center space-x-6 min-w-[450px]">
+                        <div class="flex flex-col space-y-4 font-mono text-xs">
+                            <div class="signal-line w-8"><span class="signal-label">A0</span></div>
+                            <div class="signal-line w-8"><span class="signal-label">A1</span></div>
+                        </div>
+                        
+                        <div class="border-2 border-emerald-500 bg-slate-850 p-6 rounded-xl w-48 text-center font-mono text-sm shadow-md">
+                            <span class="text-white font-bold block mb-1">2:4 DECODER</span>
+                            <div class="text-[10px] text-slate-400 py-1">Internal logic expands binary to 4 unique output lines</div>
+                        </div>
+
+                        <div class="flex flex-col space-y-2 font-mono text-xs">
+                            <div class="signal-line w-12"><span class="signal-label">Y0</span></div>
+                            <div class="signal-line w-12"><span class="signal-label">Y1</span></div>
+                            <div class="signal-line w-12"><span class="signal-label">Y2</span></div>
+                            <div class="signal-line w-12"><span class="signal-label">Y3</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: How many control selection lines are required to manage a 16-to-1 Multiplexer circuit?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) 2</div><div>B) 3</div><div class="text-emerald-400">C) 4 ✓</div><div>D) 8</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Since a multiplexer selects from $2^n$ lines, resolving 16 inputs requires $2^4 = 16$, which means 4 select lines are needed.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: Which function characterizes a Demultiplexer (DEMUX) circuit configuration?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div class="text-emerald-400">A) Routes a single input line to one of several outputs based on select codes ✓</div><div>B) Converts decimal keys to binary code</div><div>C) Encodes absolute priority numbers</div><div>D) Combines multiple data streams into a single wire</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> A demultiplexer behaves as a one-to-many data distributor, routing its single input to one of $2^n$ output channels based on the binary values applied to its select lines.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: What unique behavior separates a Priority Encoder from a basic encoder circuit?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Rejects all incoming high inputs</div><div>B) Limits operations to single-bit inputs</div><div class="text-emerald-400">C) Resolves overlapping inputs by prioritizing the highest-indexed channel ✓</div><div>D) Requires a continuous clock signal</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Priority encoders handle conflicting simultaneous inputs by evaluating only the highest-order active bit, preventing output generation errors.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: Implement the Boolean function $F(A,B,C) = \sum m(1,3,4,7)$ using an 8-to-1 Multiplexer. Explain the structural configuration.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>To implement a 3-variable Boolean function using an 8-to-1 Multiplexer, we connect the function's variables $A$, $B$, and $C$ directly to the multiplexer's select lines: $S_2 = A$, $S_1 = B$, and $S_0 = C$.</p>
+                        <p>The multiplexer's data input lines ($I_0$ to $I_7$) correspond directly to minterms $m_0$ to $m_7$. We configure the input connections based on the function's definition:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Connect inputs <strong class="text-white">I1, I3, I4, and I7</strong> to logic state <strong class="text-emerald-400">HIGH (1)</strong>, as these correspond to the minterms included in the function.</li>
+                            <li>Connect inputs <strong class="text-white">I0, I2, I5, and I6</strong> to logic state <strong class="text-rose-400">LOW (0)</strong>, as these minterms are not part of the function.</li>
+                        </ul>
+                        <p>When an input combination matches one of the included minterms, the select lines route the HIGH input to the output, perfectly implementing the Boolean function.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: Design a 3-to-8 Decoder circuit. Outline its input/output layout parameters, and write the logical equations for its outputs.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>A 3-to-8 decoder takes a 3-bit binary input ($A, B, C$) and activates exactly one of its 8 outputs ($Y_0$ to $Y_7$) depending on the input combination. The circuit can be enabled or disabled using an Enable pin ($E$). When $E=0$, all outputs are forced to 0. When $E=1$, the outputs are driven by the following minterm equations:</p>
+                        <div class="grid grid-cols-2 gap-2 font-mono text-xs bg-slate-950 p-3 rounded text-indigo-300 my-2">
+                            <div>Y0 = E · A' · B' · C'</div><div>Y4 = E · A · B' · C'</div>
+                            <div>Y1 = E · A' · B' · C</div><div>Y5 = E · A · B' · C</div>
+                            <div>Y2 = E · A' · B · C'</div><div>Y6 = E · A · B · C'</div>
+                            <div>Y3 = E · A' · B · C</div><div>Y7 = E · A · B · C</div>
+                        </div>
+                        <p>The physical circuit is constructed using 3 input inverters to provide the inverted literals ($\overline{A}, \overline{B}, \overline{C}$), followed by an array of eight 4-input AND gates that output the final $Y_i$ signals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <section id="topic7" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 07</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Sequential Circuits: Latches vs. Flip-Flops</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    A <strong class="text-white">Sequential Circuit</strong> is a digital logic system whose outputs depend not only on the current inputs but also on past input history, introducing the necessity for storage primitives. The fundamental distinction between memory elements lies in their timing control method: <strong class="text-white">Latches</strong> are asynchronous and <strong class="text-white">level-triggered</strong> (transparent while the control signal is active), whereas <strong class="text-white">Flip-Flops</strong> are synchronous and <strong class="text-white">edge-triggered</strong> (capturing input data only during transitions of a clock signal).
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Unlike combinational logic, sequential circuits have a memory that can recall past events. Think of a <span class="text-emerald-400 font-semibold">Latch</span> as an open door; as long as the enable signal is held high, any input change walks straight through to the output. A <span class="text-indigo-400 font-semibold">Flip-Flop</span> behaves like a turnstile camera; it takes a snapshot of the input data only at the exact instant the clock signal ticks upward, ignoring any changes that happen before or after that transition.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    The behavior of sequential circuits requires analyzing feedback loops that create bistable storage behavior. Latches respond continuously to input states as long as the enable voltage remains high, making them susceptible to input noise during this transparency window. Flip-flops resolve this vulnerability by using an edge-detector circuit (often built with RC timing circuits or internal gate delays). This circuit generates a very narrow internal pulse during the clock's transition edge, ensuring the storage element updates its state only at that specific moment.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. Structural Control Matrix</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                    <table class="w-full text-left font-mono text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400">
+                                <th class="p-2">Feature Specification</th>
+                                <th class="p-2 text-emerald-400">Latches Structure</th>
+                                <th class="p-2 text-indigo-400">Flip-Flop Architecture</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-800/50">
+                                <td class="p-2 font-semibold text-white">Triggering Scheme</td>
+                                <td class="p-2 text-emerald-400">Level-Triggered (High/Low continuous windows)</td>
+                                <td class="p-2 text-indigo-400">Edge-Triggered (Positive/Negative transition point)</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/50">
+                                <td class="p-2 font-semibold text-white">Transparency Window</td>
+                                <td class="p-2 text-slate-300">Transparent during entire active enablement span</td>
+                                <td class="p-2 text-slate-300">Isolated output updates occur only at the clock edge</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-semibold text-white">Design Reliability</td>
+                                <td class="p-2 text-rose-400">Harder to analyze due to timing loops</td>
+                                <td class="p-2 text-emerald-400">Highly reliable for synchronous design styles</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS Conceptual Diagram: Triggering Windows</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-center overflow-x-auto">
+                    <div class="flex flex-col space-y-4 font-mono text-xs w-[400px]">
+                        <div>
+                            <span class="text-emerald-400 font-bold block mb-1">Level Triggering Window (Latch Transparency Zone):</span>
+                            <div class="bg-slate-950 p-2 border border-slate-800 text-center text-emerald-500">
+                                [‾‾‾‾‾‾‾‾ Active Enable Window ‾‾‾‾‾‾‾‾]
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-indigo-400 font-bold block mb-1">Edge Triggering Point (Flip-Flop Sample Moment):</span>
+                            <div class="bg-slate-950 p-2 border border-slate-800 text-center text-indigo-400">
+                                ⚡ Clock Positive Transition Edge (0 → 1) Only
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: What structural vulnerability can happen if you use level-triggered latches in a feedback loop circuit?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div class="text-emerald-400">A) Unstable race conditions and data oscillation ✓</div><div>B) Permanent transistor degradation</div><div>C) Noise margin expansion</div><div>D) Immediate clock skew failure</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Because latches are transparent while the enable signal is active, data can loop through the circuit multiple times, causing unstable race conditions.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: A clock signal transitions from 5V down to 0V. Which component group triggers exactly during this time interval?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Positive-edge triggered flip-flops</div><div class="text-emerald-400">B) Negative-edge triggered flip-flops ✓</div><div>C) High level-triggered active latches</div><div>D) Basic combination decoders</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Negative-edge triggered devices activate during a HIGH-to-LOW clock transition ($1 \rightarrow 0$), which corresponds to a voltage drop from $5\text{V}$ to Ground.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: What property defines a sequential logic system compared to a combinational circuit?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Relies exclusively on universal NOR gates</div><div class="text-emerald-400">B) Incorporates feedback paths to store memory states ✓</div><div>C) Operates at faster overall speeds</div><div>D) Removes noise margins completely</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Sequential circuits must include memory storage elements, which are created by routing outputs back into inputs using internal feedback loops.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: Explain how an edge-triggered D flip-flop prevents the input data from leaking through to the output outside of the active clock transition edge.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>An edge-triggered D flip-flop prevents input leakage by using a <strong class="text-white">Master-Slave architecture</strong> built from two cascaded, complementarily clocked latches:</p>
+                        <p>The first latch (Master) connects to the input, and the second latch (Slave) drives the output. The system clock drives the Master latch directly, but passes through an inverter before reaching the Slave latch.</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>When the clock is LOW ($0$), the Master latch is transparent, allowing it to track the input data, while the Slave latch is isolated and holds the previous output state.</li>
+                            <li>When the clock transitions to HIGH ($1$), the Master latch freezes its captured state and disconnects from the input. Simultaneously, the Slave latch becomes transparent, passing that frozen state to the final output.</li>
+                        </ul>
+                        <p>This separation ensures that data moves forward only at the clock's transition edge, blocking any subsequent input variations from leaking through to the output.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: Define and contrast the setup time ($t_s$) and hold time ($t_h$) constraints of a physical edge-triggered flip-flop. Explain the consequences of violating these parameters.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>Setup time and hold time define the mandatory stability windows around a clock edge:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>**Setup Time ($t_s$):** The minimum continuous duration that data must remain completely stable at the input terminal **before** the active clock edge arrives.</li>
+                            <li>**Hold Time ($t_h$):** The minimum continuous duration that data must remain completely stable at the input terminal **after** the active clock edge passes.</li>
+                        </ul>
+                        <p>**Consequences of Violation:** Violating either of these timing constraints prevents the internal transistors from settling on a definitive logic state. This forces the flip-flop into an unstable state called **metastability**, where the output floats between 0 and 1 for an unpredictable period before collapsing randomly into a valid state. This behavior can cause system crashes and data corruption.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <section id="topic8" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 08</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Core Storage Elements &amp; Flip-Flop Topologies</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    <strong class="text-white">Core Storage Elements</strong> are the fundamental building blocks of digital memory. The SR latch uses feedback to store data but suffers from an invalid state when both inputs are active. The SR Flip-Flop synchronizes this behavior with a clock signal. The <strong class="text-white">JK Flip-Flop</strong> resolves the invalid state by toggling its output, which can lead to a <strong class="text-white">Race-Around Condition</strong> if the clock pulse is too wide. This issue is resolved using a Master-Slave architecture. The <strong class="text-white">D (Data)</strong> and <strong class="text-white">T (Toggle)</strong> flip-flops are streamlined versions optimized for data storage and counting operations, respectively.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    An SR flip-flop has two buttons: Set ($S$) to store a 1, and Reset ($R$) to store a 0. If you press both buttons at the same time, the circuit gets confused, creating a forbidden state. A <span class="text-emerald-400 font-semibold">JK Flip-Flop</span> fixes this confusion; pressing both buttons simply tells the output to flip to its opposite state. However, if the clock pulse stays active for too long, the JK flip-flop will keep flipping out of control—this is the <span class="text-rose-400 font-semibold">Race-Around Condition</span>. We fix this by splitting the circuit into a Master-Slave arrangement, ensuring the output flips exactly once per clock cycle.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    The behavior of storage elements is defined by their characteristic equations:
+                    $$\text{SR Flip-Flop: } Q_{next} = S + \overline{R}Q \quad (\text{Constraint: } S \cdot R = 0)$$
+                    $$\text{JK Flip-Flop: } Q_{next} = J\overline{Q} + \overline{K}Q$$
+                    $$\text{D Flip-Flop: } Q_{next} = D$$
+                    $$\text{T Flip-Flop: } Q_{next} = T \oplus Q$$
+                    The race-around condition occurs in level-triggered JK flip-flops when inputs are set to $J=K=1$ while the clock pulse remains high longer than the gate propagation delay ($t_w &gt; t_{pd}$). Because the output toggles continuously during this window, the final state becomes unpredictable. The Master-Slave configuration solves this by using two separate storage stages. The Master captures the input while the clock is high, but the Slave transfers that value to the output only when the clock drops low, preventing uncontrolled multiple toggles.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. Master JK Flip-Flop Operational State Table</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                    <table class="w-full text-left font-mono text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400">
+                                <th class="p-2">Input J</th>
+                                <th class="p-2">Input K</th>
+                                <th class="p-2 text-indigo-400">Current state Q</th>
+                                <th class="p-2 text-emerald-400">Next State (Q_next)</th>
+                                <th class="p-2 text-amber-400">Operational Mode Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>0</td><td>0</td><td>0</td><td class="text-slate-400">No Change (Hold)</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>0</td><td>1</td><td>1</td><td class="text-slate-400">No Change (Hold)</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>0</td><td>1</td><td>X</td><td>0</td><td class="text-rose-400 font-bold">Clear (Reset)</td></tr>
+                            <tr class="border-b border-slate-800/50"><td>1</td><td>0</td><td>X</td><td>1</td><td class="text-emerald-400 font-bold">Set State</td></tr>
+                            <tr><td>1</td><td>1</td><td>Q</td><td>\(\overline{Q}\)</td><td class="text-amber-400 font-bold">Toggle Operation</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <blockquote class="bg-rose-950/40 border-l-4 border-rose-500 p-3 rounded text-xs text-rose-300">
+                    <strong>Professor's Warning Block:</strong> For standard SR architectures, the input combination $S=1, R=1$ is strictly forbidden because it forces both outputs ($Q$ and $\overline{Q}$) to $0$, violating their complementary relationship and leading to unpredictable behavior when the inputs change.
+                </blockquote>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS Circuit Topology: Master-Slave JK Flip-Flop Block Architecture</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-center overflow-x-auto">
+                    <div class="flex items-center space-x-4 min-w-[580px]">
+                        <div class="flex flex-col space-y-4 font-mono text-xs">
+                            <div class="signal-line w-6"><span class="signal-label">J</span></div>
+                            <div class="signal-line w-6 text-indigo-400"><span class="signal-label">CLK</span></div>
+                            <div class="signal-line w-6"><span class="signal-label">K</span></div>
+                        </div>
+                        
+                        <div class="border-2 border-indigo-500 bg-slate-850 p-4 rounded-lg w-44 text-center font-mono text-xs">
+                            <span class="text-white font-bold block mb-1">MASTER LATCH</span>
+                            <div class="text-[10px] text-slate-400">Samples inputs while clock is high</div>
+                        </div>
+
+                        <div class="flex flex-col space-y-6">
+                            <div class="signal-line w-8"></div>
+                            <div class="signal-line w-8"></div>
+                        </div>
+
+                        <div class="border-2 border-emerald-500 bg-slate-850 p-4 rounded-lg w-44 text-center font-mono text-xs">
+                            <span class="text-white font-bold block mb-1">SLAVE LATCH</span>
+                            <div class="text-[10px] text-slate-400">Updates output when clock drops low</div>
+                        </div>
+
+                        <div class="flex flex-col space-y-4 font-mono text-xs">
+                            <div class="signal-line w-6"><span class="signal-label text-emerald-400">Q</span></div>
+                            <div class="signal-line w-6"><span class="signal-label text-rose-400">Q'</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: Under what conditions does the race-around condition occur in a level-triggered JK flip-flop?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) J=0, K=0 and Clk=1</div><div class="text-emerald-400">B) J=1, K=1, Clk=1, and clock pulse width exceeds gate delay ✓</div><div>C) J=1, K=0, Clk=0</div><div>D) J=0, K=1, Clk transitions</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> When $J=K=1$ and the clock signal stays high longer than the gate propagation delay, the outputs will toggle repeatedly and uncontrollably.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: Which flip-flop configuration provides a direct 1-cycle delay function, mirroring its input state directly to the output on the clock edge?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div class="text-emerald-400">A) D Flip-Flop ✓</div><div>B) T Flip-Flop</div><div>C) SR Flip-Flop</div><div>D) Asynchronous Latch</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> The D (Data) flip-flop implements the characteristic equation $Q_{next} = D$, transferring the input state directly to the output at each clock edge, creating a 1-clock delay.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: How does a T (Toggle) flip-flop respond when its input terminal is tied permanently to a logic state of HIGH (1)?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Holds its output state indefinitely</div><div>B) Clears its output to zero instantly</div><div class="text-emerald-400">C) Reverses its binary output state at every active clock edge transition ✓</div><div>D) Short-circuits the internal feedback path</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Substituting $T=1$ into the characteristic equation gives $Q_{next} = 1 \oplus Q = \overline{Q}$, causing the output to toggle at every active clock edge.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: Derive the characteristic equation of a JK flip-flop using its operational truth table and a Karnaugh map simplification.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>To find the characteristic equation for a JK flip-flop, we map its next-state behavior ($Q_{next}$) based on the inputs $J$, $K$, and the current state $Q$:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>When $J=0, K=0$, the output holds its value: $Q_{next} = Q$. This gives minterms where $JQ$ is $001$.</li>
+                            <li>When $J=1, K=0$, the output is set to 1: $Q_{next} = 1$. This gives minterms where $JKQ$ is $100$ and $101$.</li>
+                            <li>When $J=1, K=1$, the output toggles: $Q_{next} = \overline{Q}$. This gives a minterm where $JKQ$ is $110$.</li>
+                        </ul>
+                        <p>Plotting these active states on a 3-variable K-map allows us to create two optimal groups of two cells each:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>The first group covers minterms $100$ and $110$, simplifying to the product term: <span class="text-emerald-400 font-mono">J\(\overline{Q}\)</span>.</li>
+                            <li>The second group covers minterms $001$ and $101$, simplifying to the product term: <span class="text-emerald-400 font-mono">\(\overline{K}\)Q</span>.</li>
+                        </ul>
+                        <p>Combining these terms gives the final characteristic equation for the JK flip-flop:</p>
+                        $$Q_{next} = J\overline{Q} + \overline{K}Q$$
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: Show the step-by-step conversion procedure to implement a functional T Flip-Flop using an underlying JK Flip-Flop structure.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>To convert a JK flip-flop into a T flip-flop, we compare the excitation requirements of the JK flip-flop with the desired state transitions of the T flip-flop:</p>
+                        <p>A T flip-flop holds its state when $T=0$, and toggles its state when $T=1$. Let's map these transitions to the required JK inputs:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>**When T=0 (Hold state):** The JK flip-flop requires inputs $J=0$ and $K=0$.</li>
+                            <li>**When T=1 (Toggle state):** The JK flip-flop requires inputs $J=1$ and $K=1$.</li>
+                        </ul>
+                        <p>**Implementation Conclusion:** In all operational states, the required inputs are $J = T$ and $K = T$. Therefore, you can convert a JK flip-flop into a functional T flip-flop simply by tying both the $J$ and $K$ input pins together and connecting them directly to the external input signal $T$.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-800">
+
+        <section id="topic9" class="space-y-8 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 font-mono">Module 09</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Clocking Systems: Synchronous vs. Asynchronous Sequential Circuits</h2>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">1. Academic Definition</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    <strong class="text-white">Clocking Systems</strong> define how state transitions are synchronized across sequential logic networks. In <strong class="text-white">Synchronous Sequential Circuits</strong>, a single global clock signal drives all internal storage elements simultaneously, ensuring uniform state transitions across the entire system. In <strong class="text-white">Asynchronous (Ripple) Circuits</strong>, memory elements are clocked independently; the output of one stage serves as the clock source for the next, causing state changes to propagate sequentially like a ripple.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">2. Simple Word Concept</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Think of a <span class="text-emerald-400 font-semibold">Synchronous Circuit</span> as a well-rehearsed military march where every soldier steps forward at the exact same beat of a central drum. An <span class="text-amber-400 font-semibold">Asynchronous Circuit</span> works like a falling row of dominoes; the first domino knocks over the second, the second knocks over the third, and so on. This creates a cumulative delay, meaning the last domino falls noticeably later than the first.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">3. Deep Technical Explanation & Working Principle</h3>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Synchronous circuits eliminate timing skew because a shared global clock drives all flip-flop clock pins simultaneously. This guarantees that state transitions occur uniformly across the circuit, bounded by the maximum combinational path delay:
+                    $$T_{clk} \ge t_{pd(ff)} + t_{pd(comb)} + t_{setup}$$
+                    In contrast, ripple counters suffer from accumulated propagation delay. In an $n$-bit ripple counter, the clock signal passes sequentially from one stage to the next. The final stage must wait for all previous stages to switch, resulting in a total propagation delay of $T_{total} = n \times t_{pd}$. If this total delay exceeds the clock cycle time, the circuit will produce temporary, erroneous intermediate states called glitches, limiting its maximum operating frequency.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">4. Clocking Architecture Comparison</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                    <table class="w-full text-left font-mono text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400">
+                                <th class="p-2">Specification Parametric Metric</th>
+                                <th class="p-2 text-emerald-400">Synchronous Architectures</th>
+                                <th class="p-2 text-amber-400">Asynchronous (Ripple) Architecture</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-800/50">
+                                <td class="p-2 font-semibold text-white">Clock Connection Structure</td>
+                                <td class="p-2 text-slate-300">All flip-flops share a single, global clock signal</td>
+                                <td class="p-2 text-slate-300">The output of each stage drives the clock pin of the next stage</td>
+                            </tr>
+                            <tr class="border-b border-slate-800/50">
+                                <td class="p-2 font-semibold text-white">Accumulated Time Lag Delay</td>
+                                <td class="p-2 text-emerald-400">Minimal (Limited to a single gate stage delay)</td>
+                                <td class="p-2 text-rose-400">High ($n \times t_{pd}$, accumulates with each stage added)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-semibold text-white">Maximum Operating Speed</td>
+                                <td class="p-2 text-emerald-400">Very High (Independent of the number of counter bits)</td>
+                                <td class="p-2 text-slate-500">Low (Slows down as more counter stages are added)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-semibold text-indigo-400">5. CSS Circuit Topology: 2-Bit Asynchronous Ripple Counter Architecture</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex justify-center overflow-x-auto">
+                    <div class="flex items-center space-x-2 min-w-[550px]">
+                        <div class="font-mono text-xs text-indigo-400 text-right">
+                            <span>Master CLK</span>
+                            <div class="signal-line w-12 mt-1"></div>
+                        </div>
+                        
+                        <div class="border-2 border-indigo-500 bg-slate-850 p-4 rounded-lg w-40 text-center font-mono text-xs relative">
+                            <span class="text-white font-bold block mb-1">STAGE FF 0</span>
+                            <span class="text-[10px] text-slate-400">T-FF tied HIGH</span>
+                            <div class="absolute right-0 top-4 h-0.5 w-6 bg-slate-500"></div>
+                            <div class="absolute -right-2 top-0 text-[10px] text-emerald-400 font-bold">Q0</div>
+                        </div>
+
+                        <div class="w-12 h-10 border-b-2 border-r-2 border-slate-500 -mt-6"></div>
+
+                        <div class="border-2 border-emerald-500 bg-slate-850 p-4 rounded-lg w-40 text-center font-mono text-xs relative">
+                            <span class="text-white font-bold block mb-1">STAGE FF 1</span>
+                            <span class="text-[10px] text-slate-400">Clocked by Q0</span>
+                            <div class="absolute right-0 top-4 h-0.5 w-6 bg-slate-500"></div>
+                            <div class="absolute -right-2 top-0 text-[10px] text-emerald-400 font-bold">Q1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">6. Professor's Choice MCQs</h3>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q1: What is the primary limitation on the maximum operating frequency of an asynchronous ripple counter?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Power dissipation limits</div><div class="text-emerald-400">B) Cumulative propagation delay across cascaded stages ✓</div><div>C) Setup time violations</div><div>D) Hold time constraint failures</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Because each stage is clocked by the previous one, propagation delays add up with each flip-flop, limiting the counter's overall speed.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q2: Which design characteristic describes a synchronous sequential logic circuit network?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div class="text-emerald-400">A) All internal flip-flops switch states at the exact same instant ✓</div><div>B) Removes the need for a global clock line</div><div>C) Suffers from cumulative ripple time lags</div><div>D) Only uses level-triggered latches</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Synchronous networks connect a shared global clock line to every flip-flop, ensuring all storage elements change states simultaneously.
+                        </blockquote>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <p class="text-sm font-semibold text-white">Q3: What timing problem can happen in asynchronous sequential logic circuits due to different propagation delays along parallel signal paths?</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2 font-mono text-xs text-slate-400">
+                            <div>A) Metastability saturation</div><div>B) Voltage margin collapse</div><div class="text-emerald-400">C) Hazards and output glitches ✓</div><div>D) Elimination of setup constraints</div>
+                        </div>
+                        <blockquote class="mt-2 text-xs border-l-2 border-indigo-500 pl-2 text-slate-400 italic">
+                            <strong>Justification:</strong> Different delay times along parallel circuit paths can cause signals to arrive out of sync, creating temporary, unwanted output changes called hazards or glitches.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-indigo-400">7. University Exam Long Questions with Model Answers</h3>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 1: A 4-bit ripple counter is built using flip-flops with a propagation delay of $t_{pd} = 15\text{ ns}$ each. Calculate the maximum usable clock frequency ($f_{max}$) to prevent output glitches.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>In an asynchronous ripple counter, the worst-case propagation delay occurs when the counter transitions through states that cause all bits to flip simultaneously (such as transitioning from $1111_2$ to $0000_2$).</p>
+                        <p>For an $n$-bit counter, the total time required for the outputs to stabilize is calculated as:</p>
+                        $$T_{total} = n \times t_{pd}$$
+                        <p>Given $n = 4$ bits and $t_{pd} = 15\text{ ns}$, we calculate the total delay:</p>
+                        $$T_{total} = 4 \times 15\text{ ns} = 60\text{ ns}$$
+                        <p>To ensure reliable operation without glitches, the clock period ($T_{clk}$) must be greater than or equal to this total propagation delay ($T_{clk} \ge 60\text{ ns}$). We find the maximum operating frequency by taking the reciprocal of this minimum period:</p>
+                        $$f_{max} = \frac{1}{T_{total}} = \frac{1}{60\text{ ns}} \approx 16.67\text{ MHz}$$
+                        <p>Therefore, the maximum safe operating frequency for this 4-bit ripple counter is <strong class="text-emerald-400">16.67 MHz</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+                    <div class="font-bold text-sm md:text-base text-white">Question 2: Outline the general design procedure for a Synchronous Counter circuit using JK Flip-Flops to implement a specific sequence state machine.</div>
+                    <div class="text-xs md:text-sm text-slate-300 space-y-2">
+                        <p class="font-semibold text-indigo-300">Model Answer:</p>
+                        <p>Designing a synchronous counter or finite state machine follows a structured sequence of engineering steps:</p>
+                        <ol class="list-decimal pl-5 space-y-1.5">
+                            <li>**State Diagram &amp; Table Formulation:** Create a state diagram defining the desired counting sequence, then convert it into a Next-State Table mapping current states to their target next states.</li>
+                            <li>**Flip-Flop Selection &amp; Excitation Table Mapping:** Choose the target storage elements (JK flip-flops) and use their foundational excitation table to determine the $J$ and $K$ input values required for each state transition.</li>
+                            <li>**Karnaugh Map Minimization:** Plot the required $J$ and $K$ input values for each flip-flop onto individual Karnaugh maps, using the current state bits as coordinates to derive the simplest logic expressions.</li>
+                            <li>**Logic Circuit Implementation:** Realize the minimized logic expressions using combinations of logic gates, and connect their outputs to the flip-flop input pins. Finally, route a shared global clock line to the clock pins of all flip-flops to complete the synchronous design.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-900 text-center py-8 text-xs text-slate-500 font-mono">
+        Ultimate Interactive DLD Exam Prep Guide • Formulated for Academic Excellence.
+    </footer>
+
+</body>
+</html>
